@@ -48,6 +48,12 @@
     errorMessage.hidden = true;
   }
 
+  function deleteTask(id) {
+    const tasks = loadTasks().filter((task) => task.id !== id);
+    saveTasks(tasks);
+    renderTasks();
+  }
+
   function renderTasks() {
     const tasks = loadTasks();
     taskList.replaceChildren();
@@ -64,7 +70,14 @@
       date.className = "task-date";
       date.textContent = new Date(task.createdAt).toLocaleDateString();
 
-      li.append(title, date);
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "task-delete";
+      deleteButton.textContent = "Delete";
+      deleteButton.setAttribute("aria-label", `Delete task "${task.title}"`);
+      deleteButton.addEventListener("click", () => deleteTask(task.id));
+
+      li.append(title, date, deleteButton);
       taskList.append(li);
     }
 

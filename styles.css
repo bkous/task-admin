@@ -90,6 +90,21 @@ h1 {
   color: #6e7781;
 }
 
+.task-delete {
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  background: #b42318;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.task-delete:hover {
+  background: #9a1c12;
+}
+
 .empty-message {
   margin: 16px 0 0;
   color: #6e7781;
